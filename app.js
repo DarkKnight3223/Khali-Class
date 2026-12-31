@@ -20,7 +20,7 @@ function toLabel(mins) {
   return `${h12}:${m} ${suffix}`;
 }
 
-const MIN_FREE = 15; // gaps shorter than this (in minutes) between classes count as busy
+const MIN_FREE = 20; // a room must be free for at least this many minutes to be shown
 
 // Returns { free, until } for a room at a given day/time (minutes)
 function roomStatus(room, day, minutes) {
