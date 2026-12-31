@@ -17,10 +17,8 @@ const ROOMS = [
         ["09:00", "09:50", "Class"],
       ],
       Wednesday: [
-        ["08:00", "08:50", "PFIZER"],
-        ["09:00", "09:50", "Class"],
-        ["10:00", "10:50", "PFIZER"],
-        ["11:00", "11:50", "Class"],
+         ["09:00", "09:50", "Class"],
+         ["11:00", "11:50", "Class"],
         ["13:00", "13:50", "Class"],
       ],
       Thursday: [
@@ -29,9 +27,7 @@ const ROOMS = [
         ["11:00", "11:50", "Class"],
       ],
       Friday: [
-        ["08:00", "08:50", "PFIZER"],
-        ["09:00", "09:50", "PFIZER"],
-        ["10:00", "10:50", "PFIZER"],
+        
         ["11:00", "11:50", "Class"],
       ],
       Saturday: [],
@@ -42,7 +38,7 @@ const ROOMS = [
     ac: true,
     schedule: {
       Monday: [
-        ["08:00", "08:50", "PFIZER"],
+       
         ["09:00", "09:50", "Class"],
         ["11:00", "11:50", "Class"],
         ["13:00", "13:50", "Class"],
@@ -55,19 +51,18 @@ const ROOMS = [
       ],
       Wednesday: [
         ["08:00", "08:50", "Class"],
-        ["09:00", "09:50", "PFIZER"],
-        ["11:00", "11:50", "PFIZER"],
+       
         ["13:00", "13:50", "Class"],
       ],
       Thursday: [
-        ["08:00", "08:50", "PFIZER"],
+       
         ["09:00", "09:50", "Class"],
         ["10:00", "10:50", "Class"],
         ["11:00", "11:50", "Class"],
       ],
       Friday: [
         ["10:00", "10:50", "Class"],
-        ["11:00", "11:50", "PFIZER"],
+       ,
       ],
       Saturday: [],
     },
@@ -137,8 +132,7 @@ const ROOMS = [
       Wednesday: [
         ["08:00", "08:50", "Class"],
         ["09:00", "09:50", "Class"],
-        ["10:00", "10:50", "Booked (shaded cell)"],
-        ["11:00", "11:50", "Booked (shaded cell)"],
+       
         ["13:00", "13:50", "Class"],
       ],
       Thursday: [
@@ -241,7 +235,7 @@ const ROOMS = [
       ],
       Friday: [
         ["08:00", "08:50", "Class"],
-        ["09:00", "09:50", "Booked (shaded cell)"],
+       
         ["10:00", "10:50", "Class"],
         ["11:00", "11:50", "Class"],
         ["13:00", "13:50", "Class"],
@@ -292,7 +286,7 @@ const ROOMS = [
     ac: null,
     schedule: {
       Monday: [
-        ["09:00", "09:50", "Booked (shaded cell)"],
+        
       ],
       Tuesday: [
         ["08:00", "08:50", "Class"],
