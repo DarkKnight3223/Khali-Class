@@ -4,61 +4,314 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KhaliClass – Free Classes in VB</title>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="264d5cb6-aab5-42fc-bf66-66bf967d1638"></script>
-
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #fff;
-      background: linear-gradient(160deg, #02070A 0%, #0297DE 60%, #FC734D 100%);
-      background-attachment: fixed;
-      text-align: center;
-    }
-    .card {
-      max-width: 480px;
-      width: 100%;
-      padding: 40px 28px;
-      border-radius: 20px;
-      background: rgba(2, 7, 10, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-    }
-    .brand { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #FC734D; margin-bottom: 8px; }
-    h1 { font-size: 30px; margin-bottom: 24px; }
-    .icon { font-size: 48px; margin-bottom: 16px; }
-    .msg { font-size: 18px; line-height: 1.6; }
-    .date {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: #FC734D;
-      color: #02070A;
-      font-weight: 700;
-      font-size: 20px;
-    }
-    .sub { margin-top: 18px; font-size: 14px; opacity: 0.8; }
-    footer { margin-top: 24px; font-size: 12px; opacity: 0.65; max-width: 480px; }
+:root {
+  --black: #02070A;
+  --blue: #0297DE;
+  --orange: #FC734D;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --glass: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.13);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(252, 115, 77, 0.55), transparent 60%),
+    radial-gradient(ellipse at 50% 70%, rgba(2, 151, 222, 0.45), transparent 65%),
+    var(--black);
+  background-attachment: fixed;
+}
+
+main, .hero, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* Banners */
+.banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; font-size: 13px;
+  background: rgba(2, 151, 222, 0.18); border-bottom: 1px solid var(--border);
+}
+.banner p { margin: 0; }
+.banner button {
+  flex: none; font: inherit; font-size: 12px; color: var(--text);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px;
+  padding: 5px 12px; cursor: pointer;
+}
+.sample {
+  padding: 8px 16px; font-size: 12px; text-align: center;
+  background: rgba(252, 115, 77, 0.22); border-bottom: 1px solid var(--border);
+}
+
+/* Hero */
+.hero { text-align: center; padding-top: 36px; padding-bottom: 20px; }
+.hero h1 {
+  margin: 0 0 10px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400; font-size: clamp(34px, 9vw, 54px); line-height: 1.05;
+}
+.hero h1 em { font-style: italic; }
+.hero p { margin: 0 auto; max-width: 460px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+/* Glass panels */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Controls */
+.controls { padding: 14px; display: grid; gap: 12px; }
+.row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.row label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); flex: 1; min-width: 120px; }
+
+select, input[type="time"], input[type="search"] {
+  width: 100%; font: inherit; font-size: 15px; color: var(--text);
+  background: rgba(2, 7, 10, 0.55); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; color-scheme: dark;
+}
+input[type="search"] { flex: 1; }
+select:focus, input:focus, .btn:focus-visible, .card:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px;
+}
+
+.btn {
+  font: inherit; font-size: 14px; font-weight: 500; color: #fff;
+  background: var(--blue); border: 0; border-radius: 12px;
+  padding: 11px 18px; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+
+.chips { gap: 8px; align-items: center; }
+.row.chips label.chip {
+  display: inline-flex; flex: none; min-width: 0; gap: 8px; align-items: center;
+  font-size: 13px; color: var(--text);
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px;
+  cursor: pointer; background: rgba(255, 255, 255, 0.04);
+}
+.chip:has(input:checked) { background: rgba(2, 151, 222, 0.28); border-color: var(--blue); }
+.chip input { accent-color: var(--blue); margin: 0; }
+
+.summary { margin: 18px 2px 10px; font-size: 14px; color: var(--muted); }
+
+/* Room cards */
+.list { display: grid; gap: 10px; padding-bottom: 8px; }
+.card {
+  display: grid; gap: 8px; text-align: left; width: 100%;
+  font: inherit; color: var(--text); cursor: pointer; padding: 14px 16px;
+  background: var(--glass); border: 1px solid var(--border); border-radius: 16px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.card:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.3); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.card .meta { font-size: 13px; color: var(--muted); }
+.card .when { font-size: 14px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.pill {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.pill.free { background: var(--blue); color: #fff; }
+.pill.busy { background: rgba(255, 255, 255, 0.14); color: var(--muted); }
+
+.badge {
+  font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid;
+}
+.badge.working { color: #7fd0ff; border-color: rgba(2, 151, 222, 0.7); background: rgba(2, 151, 222, 0.14); }
+.badge.not_working { color: #ffb199; border-color: rgba(252, 115, 77, 0.8); background: rgba(252, 115, 77, 0.16); }
+.badge.none { color: var(--muted); border-color: var(--border); }
+
+.empty { text-align: center; color: var(--muted); padding: 24px 0; }
+
+/* Footer */
+footer { padding-top: 28px; padding-bottom: 36px; }
+footer p {
+  margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted);
+  text-align: center; border-top: 1px solid var(--border); padding-top: 16px;
+}
+
+/* Timetable dialog */
+dialog {
+  width: min(560px, calc(100vw - 24px)); max-height: 86vh; overflow: auto;
+  color: var(--text); background: #07121a;
+  border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+.dlg-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.dlg-head h2 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 28px; }
+.dlg-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.day { padding: 10px 0; border-top: 1px solid var(--border); }
+.day h4 { margin: 0 0 6px; font-size: 13px; color: var(--blue); font-weight: 600; }
+.slot { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; }
+.slot span:last-child { color: var(--muted); white-space: nowrap; }
+.none-day { font-size: 13px; color: var(--muted); }
+
+@media (min-width: 620px) {
+  .list { grid-template-columns: 1fr 1fr; }
+}
+
+/* Style all buttons, including "Use current time" */
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--orange);
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+/* Center the page header */
+header,
+.hero {
+  display: block !important;
+  text-align: center !important;
+}
+
+h1 {
+  display: block !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+h1 + p {
+  text-align: center !important;
+}
+
+/* Faculty notice */
+.note {
+  max-width: 560px;
+  margin: 14px auto;
+  padding: 12px 16px;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  color: #FC734D;
+  background: rgba(252, 115, 77, 0.12);
+  border: 2px solid #FC734D;
+  border-radius: 12px;
+  text-shadow: 0 0 12px rgba(252, 115, 77, 0.45);
+}
+
+/* Day dropdown themed to match */
+#day option {
+  background-color: var(--black);
+  color: var(--text);
+}
+
+#day option:checked {
+  background: var(--blue) linear-gradient(var(--blue), var(--blue));
+  color: #fff;
+}
+
+/* Newer Chrome/Edge: fully styled dropdown list */
+@supports (appearance: base-select) {
+  #day,
+  #day::picker(select) {
+    appearance: base-select;
+  }
+
+  #day::picker(select) {
+    background: var(--black);
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    padding: 6px;
+  }
+
+  #day option {
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+
+  #day option:hover {
+    background: rgba(2, 151, 222, 0.35);
+  }
+
+  #day option:checked {
+    background: var(--blue);
+  }
+}
+
+/* Feedback box */
+.feedback {
+  margin: 14px 0;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.feedback h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+.feedback p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.feedback .btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 14px;
+  background: var(--orange);
+}
+.card { cursor: default; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">KhaliClass</div>
-    <h1>Free Classes in VB</h1>
-    <div class="icon">📅</div>
-    <p class="msg">Semester 1 timetables have ended.<br>We'll be back for Semester 2 with new timetables on</p>
-    <div class="date">10th December</div>
-    <p class="sub">See you then!</p>
-  </div>
-  <footer>Made by students. Not affiliated with GITAM administration.</footer>
+  <header class="hero">
+    <h1>Free classes in <em>VB</em></h1>
+    <p>Pick a day and time to see which classrooms are empty.</p>
+  </header>
+  <main>
+    <section class="glass controls">
+      <div class="row">
+        <label>Day
+          <select id="day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          </select>
+        </label>
+        <label>Time
+          <input type="time" id="time">
+        </label>
+        <button type="button" id="nowBtn">Use current time</button>
+      </div>
+      <div class="row chips">
+        <label class="chip"><input type="checkbox" id="acOnly"> AC working only</label>
+      </div>
+    </section>
+    <p class="summary" id="summary" aria-live="polite"></p>
+    <div class="list" id="results"></div>
+  </main>
+  <footer><p>Made by students. Not affiliated with GITAM administration.</p></footer>
 
 <!-- ===== Paartha poster popup ===== -->
 <div id="paartha-popup" role="dialog" aria-modal="true" aria-label="Download Paartha"
@@ -124,5 +377,7 @@
   img.src = IMAGE_SRC;
 })();
 </script>
+<script src="timetable.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
