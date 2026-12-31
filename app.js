@@ -54,8 +54,10 @@ function roomStatus(room, day, minutes) {
 
 function setNow() {
   const now = new Date();
-  dayEl.value = DAYS[now.getDay()];
-  timeEl.value = now.toTimeString().slice(0, 5);
+  const weekend = now.getDay() === 0 || now.getDay() === 6;
+  // The dropdown only has Mon-Fri, so weekends show Monday morning
+  dayEl.value = weekend ? "Monday" : DAYS[now.getDay()];
+  timeEl.value = weekend ? "08:00" : now.toTimeString().slice(0, 5);
   render();
 }
 
@@ -84,12 +86,12 @@ function render() {
     const until = status.until
       ? `Free until ${toLabel(status.until)}`
       : "Free for the rest of the day";
+    const acClass = room.ac === null ? "none" : room.ac ? "working" : "not_working";
+    const acText = room.ac === null ? "AC not checked" : room.ac ? "AC working" : "AC not working";
     card.innerHTML = `
       <h3>${room.name}</h3>
       <p class="meta">${until}</p>
-      <span class="badge ${room.ac ? "ac-ok" : "ac-bad"}">
-        AC ${room.ac ? "working" : "not working"}
-      </span>`;
+      <div class="badges"><span class="badge ${acClass}">${acText}</span></div>`;
     resultsEl.appendChild(card);
   });
 }
